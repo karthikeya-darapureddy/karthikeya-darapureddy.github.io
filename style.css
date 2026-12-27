@@ -396,6 +396,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 .star { background: #fff2d6; box-shadow: 0 0 10px #e8c995a6; }
 .finale-section .eyebrow, .final-love, .final-signature { color: #e8c995; }
 .final-heart { color: #e8c995; text-shadow: 0 0 35px #d98aa58a; }
+.confetti-piece { position: fixed; z-index: 150; top: 45%; left: 50%; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; animation: confetti-fall 1.7s ease-out forwards; }
+.floating-heart { position: fixed; z-index: 149; bottom: 22%; color: #e3a0b7; pointer-events: none; animation: heart-rise 2.8s ease-out forwards; text-shadow: 0 0 14px #d98aa579; }
+.ambient-heart { position: fixed; z-index: 0; bottom: -20px; color: #d98aa5; opacity: .25; pointer-events: none; animation: heart-rise 10s linear forwards; }
+@keyframes confetti-fall { 0% { transform: translate(-50%,0) rotate(0); opacity: 1; } 100% { transform: translate(calc(-50% + var(--drift)),75vh) rotate(var(--spin)); opacity: 0; } }
+@keyframes heart-rise { to { transform: translate(var(--drift,20px),-100vh) rotate(20deg) scale(1.25); opacity: 0; } }
 .finale-content h2 { color: #fff2e9; text-shadow: 0 5px 35px #d98aa52b; }
 .finale-content h2 em { color: #e8c995; }
 .final-footer { color: #d5b8c3a6; }
@@ -462,6 +467,80 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
   .final-signature { margin-top: 19px; }
   .replay-button { margin-top: 27px; padding: 12px 16px; }
   .final-footer { gap: 15px; margin-top: 36px; font-size: 6px; letter-spacing: .12em; }
+}
+
+/* Fixed overlays and celebration particles must not become extra document-flow content. */
+.photo-viewer {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 35px;
+  background: #120a12ed;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease;
+  backdrop-filter: blur(16px);
+}
+.photo-viewer.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+.viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 27px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e8c99582;
+  border-radius: 50%;
+  background: #29121fc7;
+  color: #fff2e9;
+  font-size: 29px;
+  cursor: pointer;
+}
+.viewer-content { width: min(90vw,760px); text-align: center; }
+.viewer-art {
+  position: relative;
+  height: min(66vh,540px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #e8c9958a;
+  color: #fffaf6;
+  font: 80px var(--serif);
+  background: linear-gradient(140deg,#542c43,#291622);
+}
+.viewer-art::before { position: absolute; width: min(58vw,500px); height: min(46vh,350px); border: 1px solid #e8c99568; border-radius: 50%; content: ""; transform: rotate(-20deg); }
+.viewer-content img { display: block; width: auto; height: auto; max-width: 100%; max-height: 66svh; margin: auto; border: 1px solid #e8c99588; object-fit: contain; box-shadow: 0 25px 80px #0009; }
+.viewer-content p { margin: 15px 0 0; color: #f3d9d4; font: italic 17px var(--serif); }
+.toast {
+  position: fixed;
+  z-index: 300;
+  bottom: 27px;
+  left: 50%;
+  max-width: calc(100vw - 40px);
+  padding: 11px 17px;
+  border: 1px solid #e8c99567;
+  border-radius: 50px;
+  background: #351827f5;
+  color: #fff2e9;
+  font-size: 11px;
+  box-shadow: 0 12px 35px #08040b9c;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%,10px);
+  transition: opacity .3s,transform .3s;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%,0); }
+.confetti-piece { position: fixed; z-index: 150; top: 45%; left: 50%; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; animation: confetti-fall 1.7s ease-out forwards; }
+.floating-heart { position: fixed; z-index: 149; bottom: 22%; color: #e3a0b7; pointer-events: none; animation: heart-rise 2.8s ease-out forwards; text-shadow: 0 0 14px #d98aa579; }
+.ambient-heart { position: fixed; z-index: 0; bottom: -20px; color: #d98aa5; opacity: .25; pointer-events: none; animation: heart-rise 10s linear forwards; }
+@keyframes confetti-fall { 0% { transform: translate(-50%,0) rotate(0); opacity: 1; } 100% { transform: translate(calc(-50% + var(--drift)),75vh) rotate(var(--spin)); opacity: 0; } }
+@keyframes heart-rise { to { transform: translate(var(--drift,20px),-100vh) rotate(20deg) scale(1.25); opacity: 0; } }
+@media (max-width: 560px) {
+  .photo-viewer { padding: 18px; }
+  .viewer-art { height: 54vh; }
+  .viewer-content p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
