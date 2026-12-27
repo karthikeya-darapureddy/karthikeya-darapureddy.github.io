@@ -9,8 +9,19 @@
   // Change this four-digit value to personalize the surprise. This client-side PIN is not secure authentication.
   const SECRET_PIN = '2812';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Add only photos that exist to avoid requesting missing files; keys match memory-01 through memory-10.
-  const PHOTO_ASSETS = {};
+  // Local gallery photos; update a path here if you rename or replace an image.
+  const PHOTO_ASSETS = {
+    'memory-01': 'assets/photos/little_moments.jpg',
+    'memory-02': 'assets/photos/my_fav_kind_of_day.jpeg',
+    'memory-03': 'assets/photos/then_now_always.jpeg',
+    'memory-04': 'assets/photos/the_little_things.jpeg',
+    'memory-05': 'assets/photos/A_day_made.jpeg',
+    'memory-06': 'assets/photos/A_thousand.jpeg',
+    'memory-07': 'assets/photos/Ordinary_magic.jpeg',
+    'memory-08': 'assets/photos/more_lovely.jpeg',
+    'memory-09': 'assets/photos/9.jpeg',
+    'memory-10': 'assets/photos/10.jpeg'
+  };
   // Set this to a locally supplied audio path (for example, assets/music/our-song.mp3) to enable music.
   const MUSIC_SOURCE = '';
   let toastTimer;

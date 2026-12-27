@@ -8,9 +8,9 @@ Open `index.html` in a modern browser, or use VS Code's Live Server extension fo
 
 ## Add your photos
 
-Put your own photos in `assets/photos/`. Then add each supplied file to the documented `PHOTO_ASSETS` map near the top of `script.js`, matching a slot key such as `'memory-01': 'assets/photos/memory-01.jpg'`. Supported formats include `.jpg`, `.jpeg`, `.png` and `.webp`. Empty slots intentionally show artwork without requesting missing files. The slideshow uses the same photos. Keep images reasonably compressed for mobile loading.
+The ten gallery photos are mapped in `PHOTO_ASSETS` near the top of `script.js`: `little_moments.jpg`, `my_fav_kind_of_day.jpeg`, `then_now_always.jpeg`, `the_little_things.jpeg`, `A_day_made.jpeg`, `A_thousand.jpeg`, `Ordinary_magic.jpeg`, `more_lovely.jpeg`, `9.jpeg`, and `10.jpeg`, in that slot order. Keep those filenames in `assets/photos/` or change the corresponding map entries if you rename them. The slideshow and fullscreen viewer use the same photos. For future images, use JPG, JPEG, PNG, or WebP and keep them reasonably compressed for mobile.
 
-Update the captions in the `data-caption` attributes on the `.memory-card` buttons in `index.html` to describe your real memories. No personal photos or relationship events are included by default.
+Update the captions in the `data-caption` attributes on the `.memory-card` buttons in `index.html` to describe your real memories. The gallery uses the photos you supplied; no relationship dates or events have been inferred from them.
 
 ## Add your song
 
