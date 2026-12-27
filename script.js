@@ -22,8 +22,8 @@
     'memory-09': 'assets/photos/9.jpeg',
     'memory-10': 'assets/photos/10.jpeg'
   };
-  // Set this to a locally supplied audio path (for example, assets/music/our-song.mp3) to enable music.
-  const MUSIC_SOURCE = '';
+  // Supplied local birthday song; playback begins only after Neyaa taps the music control.
+  const MUSIC_SOURCE = 'assets/music/our-song (3).mp3';
   let toastTimer;
 
   window.setTimeout(() => {
@@ -194,36 +194,6 @@
   }, { threshold: 0.13 });
   document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
-  // The letter is written into the card character by character when it first comes into view.
-  const letterLines = [
-    'On your birthday, I want you to know how deeply grateful I am that you are you.',
-    'You bring a kind of warmth to the ordinary — in the way you laugh, the way you care, and all the little things you may not even notice.',
-    'I hope this new year gives back a little of the joy you give to everyone around you. You deserve soft days, big dreams, and all the love in the world.',
-    'And whenever you need reminding: you are treasured, celebrated, and so very loved. Today and every day.'
-  ];
-  let letterStarted = false;
-  const letterObserver = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting) || letterStarted) return;
-    letterStarted = true;
-    const targets = [...document.querySelectorAll('[data-letter]')];
-    let lineIndex = 0;
-    let charIndex = 0;
-    const typeNext = () => {
-      if (lineIndex >= letterLines.length) return;
-      const line = letterLines[lineIndex];
-      targets[lineIndex].textContent = line.slice(0, ++charIndex);
-      if (charIndex >= line.length) {
-        lineIndex += 1;
-        charIndex = 0;
-        window.setTimeout(typeNext, 370);
-      } else {
-        window.setTimeout(typeNext, prefersReducedMotion ? 0 : 22);
-      }
-    };
-    typeNext();
-  }, { threshold: 0.3 });
-  letterObserver.observe(document.querySelector('#letter'));
-
   // Render the 15 clickable reasons without repeating the visual card markup.
   const reasons = [
     'The way your smile changes a whole room.', 'Your heart, so full of kindness.', 'How you make little things feel special.',
@@ -347,52 +317,6 @@
   }
   updateBucketProgress();
 
-  // Slideshow shares the local image slots used by the memory gallery.
-  const slideStage = document.querySelector('#slideStage');
-  const slideImage = document.querySelector('.slide-image');
-  const slideArt = document.querySelector('.slide-art');
-  const slideCaption = document.querySelector('#slideCaption');
-  const slideIndex = document.querySelector('#slideIndex');
-  let activeSlide = 0;
-  let slideshowTimer = null;
-  function renderSlide() {
-    const photo = photoData[activeSlide];
-    slideCaption.textContent = photo.image ? photo.caption : 'A lovely moment is waiting to be added';
-    slideIndex.innerHTML = `${String(activeSlide + 1).padStart(2, '0')} <i>/ ${String(photoData.length).padStart(2, '0')}</i>`;
-    slideStage.classList.add('is-changing');
-    if (photo.image) {
-      slideImage.src = photo.image;
-      slideImage.hidden = false;
-      slideArt.hidden = true;
-    } else {
-      slideImage.hidden = true;
-      slideArt.hidden = false;
-      slideArt.className = `slide-art ${photo.artClass}`;
-    }
-    window.setTimeout(() => slideStage.classList.remove('is-changing'), 100);
-  }
-  function moveSlide(direction) {
-    activeSlide = (activeSlide + direction + photoData.length) % photoData.length;
-    renderSlide();
-  }
-  document.querySelector('#slidePrev').addEventListener('click', () => moveSlide(-1));
-  document.querySelector('#slideNext').addEventListener('click', () => moveSlide(1));
-  const slidePlay = document.querySelector('#slidePlay');
-  slidePlay.addEventListener('click', () => {
-    if (slideshowTimer) {
-      window.clearInterval(slideshowTimer);
-      slideshowTimer = null;
-      slidePlay.innerHTML = '<span>▶</span> <small>Play</small>';
-      slidePlay.setAttribute('aria-pressed', 'false');
-      slidePlay.setAttribute('aria-label', 'Play slideshow');
-    } else {
-      slideshowTimer = window.setInterval(() => moveSlide(1), 3500);
-      slidePlay.innerHTML = '<span>Ⅱ</span> <small>Pause</small>';
-      slidePlay.setAttribute('aria-pressed', 'true');
-      slidePlay.setAttribute('aria-label', 'Pause slideshow');
-    }
-  });
-
   const cakeScene = document.querySelector('#cakeScene');
   function celebrate() {
     if (cakeScene.classList.contains('is-blown')) return;
@@ -482,12 +406,6 @@
   });
 
   function resetExperience() {
-    if (slideshowTimer) {
-      window.clearInterval(slideshowTimer);
-      slideshowTimer = null;
-      slidePlay.innerHTML = '<span>▶</span> <small>Play</small>';
-      slidePlay.setAttribute('aria-pressed', 'false');
-    }
     music.pause();
     music.currentTime = 0;
     musicToggle.classList.remove('is-playing');

@@ -1,1 +1,1 @@
-Add a track you own or are allowed to use here as our-song.mp3. The website's visible music button points only to this local file.
+The supplied local track is our-song (3).mp3. The website's visible music button plays this local file when tapped.
