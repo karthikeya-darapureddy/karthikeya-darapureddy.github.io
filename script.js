@@ -15,12 +15,10 @@
   const MUSIC_SOURCE = '';
   let toastTimer;
 
-  window.addEventListener('load', () => {
-    window.setTimeout(() => {
-      loader.classList.add('is-hidden');
-      document.body.classList.remove('is-loading');
-    }, 650);
-  });
+  window.setTimeout(() => {
+    loader.classList.add('is-hidden');
+    document.body.classList.remove('is-loading');
+  }, 450);
 
   function showToast(message) {
     const toast = document.querySelector('#toast');
