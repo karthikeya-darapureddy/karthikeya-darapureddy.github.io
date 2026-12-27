@@ -1,0 +1,1 @@
+Add your own photos here as memory-01.jpg through memory-10.jpg (also accepts .jpeg, .png, .webp). No personal photos are bundled. Empty slots display decorative placeholders; the slideshow shares these images.
